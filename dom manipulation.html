@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom Manipulation</title>
+    <style>
+
+        .dark {
+            background-color: black;
+            color: white;
+        }
+
+        .light {
+            background-color: white;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: blue;">1.Change the background color of the page using a button click.  </h1>
+    <h1>1. Change Background Color</h1>
+<button onclick="changeBg()">Change Background</button>
+
+    <!-- 2.Change the text of a paragraph using a button.  -->
+     <h1 style="color: blue;">2.Change the text of a paragraph using a button. </h1>
+     <p id="mypara">This is the original text.</p>
+     <button onclick="changetext()">Change Text</button>
+
+     <!-- 3.Hide and show an element using a toggle button.   -->
+     <h1>3. Hide and Show Element</h1>
+<p id="togglePara">This text will hide and show.</p>
+<button onclick="toggleParaFunc()">Hide / Show</button>
+
+    <!-- 4.Create a new list item dynamically.   -->
+     <h1 style="color: blue;">4.Create a new list item dynamically.  </h1>
+     <h3>My list</h3>
+     <ul id="myList">
+        <li>Item 1</li>
+        <li>Item 2</li>
+     </ul>
+     <button onclick="addItem()">Add Item</button>
+
+     <!-- 5.Remove a specific item from a list.   -->
+      <h1 style="color: blue;">5.Remove a specific item from a list.</h1>
+      <h3>My List</h3>
+    <button onclick="removeItem()">Remove Item 2</button>
+
+    <!-- 6.Change the font size of a paragraph when a button is clicked.  
+ -->
+    <h1>6.Change the font size of a paragraph when a button is clicked.  </h1>
+    <h2 id="content">This is a sample paragraph.</h2>
+    <button onclick="changefont()">Change Font Size</button>
+
+    <!-- 7.Change the text color of all paragraphs using querySelectorAll(). -->
+     <h1>7.Change the text color of all paragraphs using querySelectorAll()</h1>
+     <p>Welcome to Learn python Programming</p>
+     <p>Next we have to learn Javascript</p>
+     <P>Final Project and Maniprojects</P>
+
+     <button onclick="changecolor()">Change Taxt Color</button>
+
+     <!-- 8.Add a border to an image when hovered.   -->
+      <h1>8.Add a border to an image when hovered.  </h1>
+      <h3>Hover Over the Image</h3>
+
+    <img id="myImg" src="blood bg3.jpg" width="300">
+    <!-- 9.Display an alert message when a button is clicked.  -->
+     <h1>9.Display an alert message when a button is clicked. </h1>
+     <button onclick="showAlert()">Click Me</button>
+
+<!-- 10.Toggle between two different text contents.   -->
+      <h1>10.Toggle between two different text contents.  </h1>
+      <p id="msg">Hello, Welcome!</p>
+     <button onclick="toggleText()">Toggle Text</button>
+
+     <!-- 11.Store and retrieve a username using LocalStorage.   -->
+      <h1>  11.Store and retrieve a username using LocalStorage.   </h1>
+     <h2>LocalStorage Username Example</h2>
+    <input type="text" id="username" placeholder="Enter Username">
+    <button onclick="saveUser()">Save</button>
+    <button onclick="getUser()">Retrieve</button>
+    <p id="result"></p>
+
+    <!-- 12.Save and load dark/light mode settings using LocalStorage.  -->
+     <h2>Dark / Light Mode</h2>
+    <button onclick="toggleMode()">Toggle Mode</button>
+    <!-- 13.Implement a shopping cart that remembers selected items using  LocalStorage.  -->
+     <h1>13.Implement a shopping cart that remembers selected items using  LocalStorage. </h1>
+      <h2>Shopping Cart</h2>
+    <!-- Product List -->
+    <button onclick="addToCart('Apple')">Add Apple</button>
+    <button onclick="addToCart('Banana')">Add Banana</button>
+    <button onclick="addToCart('Orange')">Add Orange</button>
+    <h3>Your Cart:</h3>
+    <ul id="cartList"></ul>
+    <!-- 14.Store and retrieve session-based login status using SessionStorage. -->
+     <h1>14.Store and retrieve session-based login status using SessionStorage.</h1>
+     <h2>Login Example</h2>
+    <input type="text" id="usernametext" placeholder="Enter Username">
+    <button onclick="login()">Login</button>
+    <p id="status"></p>
+    <button onclick="logout()">Logout</button>
+    <!-- 15.Save form input values temporarily in SessionStorage and restore on page reload.  -->
+     <h1>15.Save form input values temporarily in SessionStorage and restore on page reload. </h1>
+    <h2>Form with Temporary Storage</h2>
+    <form id="myForm">
+        <input type="text" id="name" placeholder="Enter Name"><br><br>
+        <input type="email" id="email" placeholder="Enter Email"><br><br>
+        <button type="button" onclick="saveData()">Save</button>
+    </form>
+    <!-- 16.Store last visited page in LocalStorage and display it on the next visit.  -->
+     <h1>16. Store last visited page in LocalStorage and display it on the next visit</h1>
+    <p id="lastPage">Checking last visited page...</p>
+    <button onclick="visitPage('session storage.html')">Visit Page 1</button>
+    <button onclick="visitPage('javascript loop.html')">Visit Page 2</button>
+
+    <!-- 17.Implement a simple click counter using LocalStorage.  -->
+     <h1>17.Implement a simple click counter using LocalStorage. </h1>
+    <h2 id="countDisplay">Clicks: 0</h2>
+    <button onclick="increaseCount()">Click Me</button>
+    <button onclick="resetCount()">Reset</button>
+    <!-- 18 -->
+     <h2>Simple To-Do List</h2>
+<input id="task" type="text" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+<ul id="list"></ul>
+
+<!-- 19.Convert a JavaScript object to a JSON string using JSON.stringify() and store it.   -->
+ <h1>19.Convert a JavaScript object to a JSON string using JSON.stringify() and store it.</h1>
+
+</body>
+<script>
+  function changeBg() {
+    document.body.style.backgroundColor = "lightgreen";
+}
+
+    function changetext(){
+        document.getElementById("mypara").innerHTML="The paragraph text has been changed!";
+    }
+      function toggleParaFunc() {
+    let para = document.getElementById("togglePara");
+
+    if (para.style.display === "none") {
+        para.style.display = "block";
+    } else {
+        para.style.display = "none";
+    }
+}
+
+        // 4.task
+        function addItem(){
+            let list=document.getElementById("myList");
+            let newitem=document.createElement("li")
+            newitem.innerText="Item 3 new";
+            list.appendChild(newitem);
+        }
+        // 5.task
+       function removeItem() {
+            let list = document.getElementById("myList");
+            let removeItem = list.getElementsByTagName("li")[1];
+            list.removeChild(removeItem);
+        }
+        // 6.task
+        function changefont(){
+            document.getElementById("content").style.fontSize="30px";
+        }
+        // 7.task
+        function changecolor(){
+           let paras=document.querySelectorAll("p");
+            paras.forEach(p => {
+                p.style.color = "red"; 
+                p.style.fontSize="30px";            
+            });
+        }
+        // 8.task
+        let img = document.getElementById("myImg");
+        img.onmouseover = function() {
+            img.style.border = "4px solid blue";
+        };
+        img.onmouseout = function() {
+            img.style.border = "none";
+        };
+        // 9.task
+        function showAlert(){
+            alert("Hello! This is an alert message.");
+        }
+        // 10.task
+        function toggleText() {
+            let para=document.getElementById("msg");
+             if (para.innerText === "Hello, Welcome!") {
+                para.innerText = "Goodbye, See you soon!";
+            } else {
+                para.innerText = "Hello, Welcome!";
+            }
+        }
+        // 11.task
+         function saveUser() {
+            let name = document.getElementById("username").value;
+            localStorage.setItem("username", name);  
+            alert("Username Saved!");
+        }
+        // Retrieve username
+        function getUser() {
+            let storedName = localStorage.getItem("username");
+            document.getElementById("result").innerText =
+                "Stored Username: " + storedName;
+        }
+        // 12 task
+        let savedMode = localStorage.getItem("mode");
+        if (savedMode) {
+            document.body.className = savedMode;   // Apply saved class
+        } else {
+            document.body.className = "light";      // Default mode
+        }
+        function toggleMode() {
+            if (document.body.className === "light") {
+                document.body.className = "dark";
+                localStorage.setItem("mode", "dark");
+            } else {
+                document.body.className = "light";
+                localStorage.setItem("mode", "light");
+            }
+        }
+        // 13.task
+          window.onload = function() {
+            loadCart();
+        };
+
+        // Add item to cart
+        function addToCart(item) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.push(item);   // Add new item
+
+            localStorage.setItem("cart", JSON.stringify(cart)); // Save cart
+
+            loadCart(); // Refresh UI
+        }
+        // Display cart items
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let list = document.getElementById("cartList");
+            list.innerHTML = "";
+
+            cart.forEach(product => {
+                let li = document.createElement("li");
+                li.innerText = product;
+                list.appendChild(li);
+            });
+        }
+        // 14.task
+         let user = sessionStorage.getItem("usernametext");
+        if (user) {
+            document.getElementById("status").innerText = "Logged in as: " + user;
+        }
+        function login() {
+            let username = document.getElementById("usernametext").value;
+            if (username) {
+                sessionStorage.setItem("usernametext", usernametext); // Save session
+                document.getElementById("status").innerText = "Logged in as: " + username;
+            } else {
+                alert("Please enter a username");
+            }
+        }
+        function logout() {
+            sessionStorage.removeItem("usernametext"); // Clear session
+            document.getElementById("status").innerText = "Logged out";
+        }
+        // 15.task
+         window.onload = function() {
+            let savedName = sessionStorage.getItem("name");
+            let savedEmail = sessionStorage.getItem("email");
+            if (savedName) document.getElementById("name").value = savedName;
+            if (savedEmail) document.getElementById("email").value = savedEmail;
+        };
+        function saveData() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            sessionStorage.setItem("name", name);
+            sessionStorage.setItem("email", email);
+            alert("Form data saved temporarily!");
+        }
+        // 16task
+        let currentPage = "dom manipulation.html"; // Replace with your actual page name
+        localStorage.setItem("lastVisitedPage", currentPage);
+
+let lastPage = localStorage.getItem("lastVisitedPage");
+if (lastPage) {
+    let p = document.createElement("p");
+    p.innerText = "Your last visited page was: " + lastPage;
+    document.body.prepend(p); 
+}
+window.onload = function() {
+    loadCart();
+    let savedName = sessionStorage.getItem("name");
+    let savedEmail = sessionStorage.getItem("email");
+    if (savedName) document.getElementById("name").value = savedName;
+    if (savedEmail) document.getElementById("email").value = savedEmail;
+};
+// 
+window.onload = function() {
+            const lastPage = localStorage.getItem("lastVisitedPage");
+            if (lastPage) {
+                document.getElementById("lastPage").innerText =
+                    "Your last visited page was: " + lastPage;
+            } else {
+                document.getElementById("lastPage").innerText =
+                    "This is your first visit!";
+            }
+        };
+
+        // 2. Save current page in LocalStorage
+        function visitPage(pageName) {
+            localStorage.setItem("lastVisitedPage", pageName);
+            alert("You visited: " + pageName);
+            // Optionally navigate to the page:
+            // window.location.href = pageName;
+        }
+        // 17.task
+        let count = localStorage.getItem("clickCount");
+        if (!count) {
+            count = 0;
+        }
+        document.getElementById("countDisplay").innerText = "Clicks: " + count;
+        // Increase count
+        function increaseCount() {
+            count++;
+            localStorage.setItem("clickCount", count);
+            document.getElementById("countDisplay").innerText = "Clicks: " + count;
+        }
+        // Reset count
+        function resetCount() {
+            count = 0;
+            localStorage.setItem("clickCount", count);
+            document.getElementById("countDisplay").innerText = "Clicks: " + count;
+        }
+
+        // 18.task
+        // Load tasks when page opens
+window.onload = function () {
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    tasks.forEach(t => showTask(t));
+};
+
+// Add task
+function addTask() {
+    let task = document.getElementById("task").value;
+    if (task === "") return;
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    tasks.push(task);
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+    showTask(task);
+    document.getElementById("task").value = "";
+}
+// Display task
+function showTask(task) {
+    let li = document.createElement("li");
+    li.textContent = task;
+    document.getElementById("list").appendChild(li);
+}
+// task 19
+let student = {
+    name: "Hema",
+    age: 20
+};
+localStorage.setItem("studentData", JSON.stringify(student));
+document.write("Object stored successfully!"+"<hr>");
+// task 20
+let jsonData = localStorage.getItem("studentData");
+let studentObj = JSON.parse(jsonData);
+document.write("Name: " + studentObj.name + "<br>");
+document.write("Age: " + studentObj.age)
+        
+</script>
+</html>
